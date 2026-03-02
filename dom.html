@@ -1,0 +1,119 @@
+<html>
+    <body>
+        <p id="h1">Hello</p>
+        <script>
+            var para=document.getElementById("h1");
+            console.log(para.textContent);
+            para.textContent="bye";
+        </script>
+    </body>
+</html>
+
+<!--byclass:multiple element can share same class-->
+<p class="text">one</p>
+<p class="text">two</p>
+<script>
+    var items=document.getElementsByClassName("text");
+   console.log(items[0].textContent);
+   items[1].textContent="changed!";
+</script>
+
+<!--bytagname-->
+<h2>para 1</h2>
+<h2>para 2</h2>
+<script>
+    var paragraph=document.getElementsByTagName("h2");
+    console.log(paragraph[0].textContent);
+</script>
+
+<!-- event handling:process of executing an function when a specific event occur on webpage such as click an button,.,-->
+<button onclick= "document.getElementById('demo').innerHTML=new Date()">Now the time is:</button>
+<p id="demo"></p>
+
+<!--another way-->
+<button onclick="change()">change the content</button>
+<p id="ch"></p>
+<script>
+    function change(){
+        document.getElementById('ch').innerHTML="Hello"
+    }
+</script>
+
+<br><br>
+
+<!--create a box and change a hover effect-->
+<div id="box"  style="width: 200;height: 100;border: 1px solid #000;padding: 15px;">
+    mouse over me
+</div>
+<script>
+    const box=document.getElementById("box");
+    box.addEventListener("mouseover",function(){
+        box.innerHTML="mouse is over me!"
+    })
+    box.addEventListener("mouseout",function(){
+        box.innerHTML="mouse is out of the box!"
+    })
+</script>
+
+<br><br>
+
+<!--keydown-->
+<input id="k" type="text" placeholder="press a key here">
+<p id="press"></p>
+<script>
+    const k=document.getElementById("k");
+    k.addEventListener("keydown", function(event){
+       document.getElementById('press').innerHTML="you pressed : " + event.key  //return the value of key
+    });
+</script>
+
+<button id="myBtn">Click me to show the alert msg</button>
+<script>
+    document.getElementById("myBtn").addEventListener("click", myFunction);
+    function myFunction(){
+        alert ("hello");
+    }
+</script>
+
+<br><br>
+
+<button id="btn">click me change the content</button>
+<p id="pAra">original content</p>
+<script>
+    var button=document.getElementById("btn");
+    var content=document.getElementById("pAra");
+    button.addEventListener("click", function(){
+        content.textContent="The content has been changed"
+    });
+</script>
+
+<!--change bg-clr-->
+<button id="button">Change bg</button>
+<script>
+    var btn=document.getElementById("button");
+    btn.addEventListener("click", function(){
+        document.body.style.backgroundColor="skyblue"
+    });
+</script>
+
+<br><br>
+
+<!--2 + 2 =4 check-->
+<input type="text" id="answer">
+<button id="checkbtn">Check</button>
+<p id="feedback"></p>
+<script>
+    var btnn=document.getElementById("checkbtn");
+    btnn.addEventListener("click", function(){
+        var ans=document.getElementById("answer").value;
+        var feedback=document.getElementById("feedback");
+        if(ans==4){
+            feedback.textContent="correct !";
+            feedback.style.color="green"
+        }
+        else{
+            feedback.textContent="wrong !";
+            feedback.style.color="red"
+        }
+    })
+</script>
